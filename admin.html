@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0604" />
+  <title>Administration — Theatro INSAT</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpath d='M50 6 L16 20 C12 52 22 82 50 105 Z' fill='%23fff'/%3E%3Cpath d='M50 26 L84 16 C87 50 77 82 50 105 Z' fill='%23ffb55a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="css/plan.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="admin.html" aria-label="Theatro INSAT">
+        <svg class="brand-logo" viewBox="0 0 100 112" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldLeft" x1="15" y1="8" x2="50" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#e2e8f0" /></linearGradient>
+            <linearGradient id="shieldRight" x1="50" y1="18" x2="88" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#94a3b8" /></linearGradient>
+          </defs>
+          <path d="M50 6 L16 20 C12 52 22 82 50 105 Z" fill="url(#shieldLeft)" />
+          <path d="M24 38 Q33 30 42 36 Q33 35 24 38 Z" fill="#0a0604" />
+          <path d="M24 66 Q36 62 42 52 Q40 67 27 72 Z" fill="#0a0604" />
+          <path d="M50 26 L84 16 C87 50 77 82 50 105 Z" fill="url(#shieldRight)" />
+          <path d="M50 26 L57 24 L57 100 L50 105 Z" fill="rgba(10,6,4,0.3)" />
+          <path d="M58 41 Q67 49 77 45 Q67 44 58 41 Z" fill="#0a0604" />
+          <path d="M50 66 Q61 67 66 76 Q58 72 50 72 Z" fill="#0a0604" />
+        </svg>
+        <span class="brand-text"><span class="brand-title">THEATRO</span><span class="brand-sub">INSAT</span></span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Espace équipe" hidden><a href="admin.html" aria-current="page">Réservations &amp; D17</a><a href="gestion.html">Plan de salle</a><button id="logoutBtn" type="button">Déconnexion</button></nav>
+    </div>
+  </header>
+
+  <main class="page page-admin" id="main">
+    <form id="login" class="panel login" hidden>
+      <h1>Espace administrateur</h1>
+      <label class="field">Code d’accès
+        <input id="pin" type="password" autocomplete="current-password" required />
+      </label>
+      <p class="note note-red" id="loginError" role="alert" hidden></p>
+      <button class="btn btn-gold btn-big" type="submit">Entrer</button>
+    </form>
+
+    <div id="app" hidden>
+      <div id="mailWarn" class="note note-red" hidden>L’envoi d’e-mails n’est pas configuré : les confirmations ne partiront pas. Ajoutez BREVO_API_KEY et MAIL_FROM dans les variables Vercel (voir README).</div>
+      <div class="tabs" role="tablist">
+        <button id="tabRes" role="tab" aria-selected="true" aria-controls="paneRes" type="button">Validation des réservations <span class="badge" id="pendingBadge">0</span></button>
+        <button id="tabNum" role="tab" aria-selected="false" aria-controls="paneNum" type="button">Numéros D17 / P2P</button>
+        <span id="live" class="live" role="status"></span>
+        <span class="tabs-end"><button id="resetSeatsBtn" class="btn btn-danger" type="button">Rendre toutes les places disponibles</button></span>
+      </div>
+
+      <section id="paneRes" role="tabpanel" aria-labelledby="tabRes">
+        <div class="res-tools">
+          <div class="chips" id="statusChips" role="group" aria-label="Filtrer par statut"></div>
+          <input id="resSearch" class="input" type="search" placeholder="Nom, e-mail, référence, place…" aria-label="Rechercher une réservation" />
+        </div>
+        <div id="resList"></div>
+      </section>
+
+      <section id="paneNum" role="tabpanel" aria-labelledby="tabNum" hidden>
+        <form id="numForm" class="panel num-form">
+          <label class="field">Numéro D17<input name="phone" type="tel" inputmode="tel" required placeholder="20 123 456" /></label>
+          <label class="field">Titulaire (affiché au spectateur)<input name="holder" type="text" maxlength="60" /></label>
+          <button class="btn btn-gold" type="submit">Ajouter le numéro</button>
+        </form>
+        <p class="muted" id="dayLine"></p>
+        <div id="numList"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dlg" class="dlg"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/venue.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

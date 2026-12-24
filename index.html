@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0604" />
+  <title>Réserver vos places — Theatro INSAT</title>
+  <meta name="description" content="Réservation des places pour les spectacles de Theatro INSAT : choix sur le plan de salle et paiement par D17." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpath d='M50 6 L16 20 C12 52 22 82 50 105 Z' fill='%23fff'/%3E%3Cpath d='M50 26 L84 16 C87 50 77 82 50 105 Z' fill='%23ffb55a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="css/plan.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body data-page="public">
+  <a class="skip-link" href="#main">Aller au plan de salle</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Theatro INSAT">
+        <svg class="brand-logo" viewBox="0 0 100 112" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldLeft" x1="15" y1="8" x2="50" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#e2e8f0" /></linearGradient>
+            <linearGradient id="shieldRight" x1="50" y1="18" x2="88" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#94a3b8" /></linearGradient>
+          </defs>
+          <path d="M50 6 L16 20 C12 52 22 82 50 105 Z" fill="url(#shieldLeft)" />
+          <path d="M24 38 Q33 30 42 36 Q33 35 24 38 Z" fill="#0a0604" />
+          <path d="M24 66 Q36 62 42 52 Q40 67 27 72 Z" fill="#0a0604" />
+          <path d="M50 26 L84 16 C87 50 77 82 50 105 Z" fill="url(#shieldRight)" />
+          <path d="M50 26 L57 24 L57 100 L50 105 Z" fill="rgba(10,6,4,0.3)" />
+          <path d="M58 41 Q67 49 77 45 Q67 44 58 41 Z" fill="#0a0604" />
+          <path d="M50 66 Q61 67 66 76 Q58 72 50 72 Z" fill="#0a0604" />
+        </svg>
+        <span class="brand-text"><span class="brand-title">THEATRO</span><span class="brand-sub">INSAT</span></span>
+      </a>
+      <ol class="steps" aria-label="Étapes de la réservation">
+        <li class="on" aria-current="step" data-step="1">Places</li>
+        <li data-step="2">Paiement D17</li>
+        <li data-step="3">Validation</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <section id="plan">
+      <div class="container-wide">
+        <h1 class="page-title">Réservez vos places</h1>
+
+        <div id="resumeBox" class="note note-gold" hidden>
+          <span>Réservation <strong id="resumeRef"></strong> : <span id="resumeText"></span></span>
+          <a id="resumeLink" class="btn btn-gold" href="paiement.html">Ouvrir</a>
+        </div>
+        <div id="closedBox" class="note note-red" hidden>La réservation en ligne est momentanément indisponible. Réessayez dans quelques minutes.</div>
+
+        <!-- Show picker -->
+        <div class="plan-toolbar">
+          <div class="event-select-wrap">
+            <span class="event-badge">Séance</span>
+            <select id="eventSelect" class="event-select" aria-label="Choisir la représentation"></select>
+          </div>
+          <div class="plan-count"><b id="availCount">–</b> places libres <span hidden id="blockedCount"></span><span hidden id="occupancyPct"></span><span hidden id="occupancyBar"></span></div>
+          <span id="saveBadge" class="save-status unsaved">● Connexion…</span>
+        </div>
+
+        <div class="plan-layout">
+          <!-- Seat map -->
+          <div class="stage-card">
+            <div class="card-subbar">
+              <div class="legend-bar">
+                <span class="legend-item"><i class="legend-swatch swatch-avail"></i> Disponibles</span>
+                <span class="legend-item"><i class="legend-swatch swatch-block"></i> Indisponibles</span>
+                <span class="legend-item"><i class="legend-swatch swatch-chosen"></i> Votre sélection</span>
+              </div>
+              <div class="tools-inline">
+                <div class="mode-switch" role="group" aria-label="Mode d’interaction">
+                  <button id="modeSelectBtn" class="mode-btn active" type="button" aria-pressed="true">Choisir</button>
+                  <button id="modeViewBtn" class="mode-btn" type="button" aria-pressed="false" title="Voir la scène depuis une place">👁 Vue 3D</button>
+                </div>
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+                  <input id="seatSearch" type="text" placeholder="Place (ex. G24)" autocomplete="off" aria-label="Rechercher une place" />
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filtres rapides">
+              <span>Filtres :</span>
+              <button class="filter-chip" type="button" data-filter="best" aria-pressed="false">★ Meilleure vue <span class="count" data-count="best"></span></button>
+              <button class="filter-chip" type="button" data-filter="free" aria-pressed="false">Disponibles seulement <span class="count" data-count="free"></span></button>
+            </div>
+
+            <div id="mapViewport" class="map-viewport">
+              <div id="mapTransformLayer" class="map-transform-layer">
+                <svg id="amphitheaterSvg" viewBox="0 0 1350 630" xmlns="http://www.w3.org/2000/svg" aria-label="Plan des places de l’auditorium de l’INSAT">
+                  <defs>
+                    <linearGradient id="crimsonSeatGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef4444" /><stop offset="100%" stop-color="#b91c1c" /></linearGradient>
+                    <linearGradient id="stageScreenGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b77b20" /><stop offset="50%" stop-color="#ffe2a8" /><stop offset="100%" stop-color="#b77b20" /></linearGradient>
+                    <radialGradient id="stageGlow" cx="50%" cy="0%" r="85%"><stop offset="0%" stop-color="rgba(255, 181, 90, 0.25)" /><stop offset="100%" stop-color="rgba(255, 181, 90, 0)" /></radialGradient>
+                  </defs>
+                  <g id="stageArchitecture">
+                    <ellipse cx="674.5" cy="18" rx="360" ry="110" fill="url(#stageGlow)" />
+                    <path d="M 544.5 16 A 130 78 0 0 0 804.5 16 Z" fill="#0b0b10" stroke="url(#stageScreenGrad)" stroke-width="2.5" />
+                    <line x1="534.5" y1="16" x2="814.5" y2="16" stroke="url(#stageScreenGrad)" stroke-width="5" stroke-linecap="round" />
+                    <text x="674.5" y="52" text-anchor="middle" fill="#ffe2a8" font-size="13" font-weight="800" letter-spacing="4">SCÈNE</text>
+                  </g>
+                  <g id="venueLayer" pointer-events="none"></g>
+                  <g id="seatsLayer" role="group" aria-label="Places. Flèches pour se déplacer entre les places, Entrée pour voir la scène depuis la place."></g>
+                </svg>
+              </div>
+
+              <div id="seatTooltip" class="seat-tooltip" role="tooltip" aria-hidden="true">
+                <span class="tt-seat" id="ttSeat">Place G14</span>
+                <span class="tt-meta" id="ttMeta">Rangée G • Centre</span>
+                <span class="tt-line" id="ttPrice">10 DT</span>
+                <span class="tt-line" id="ttView">Vue</span>
+                <span class="tt-line" id="ttAccess"></span>
+                <span class="tt-status avail" id="ttStatus">Disponible</span>
+                <span class="tt-hint" id="ttHint"></span>
+              </div>
+
+              <div class="zoom-controls">
+                <button id="zoomInBtn" class="zoom-btn" type="button" title="Zoom avant" aria-label="Zoom avant">+</button>
+                <button id="zoomOutBtn" class="zoom-btn" type="button" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+                <button id="zoomResetBtn" class="zoom-btn fit-btn" type="button" title="Ajuster le plan">AJUSTER</button>
+              </div>
+            </div>
+
+            <div class="section-strip">
+              <span><span class="hint-mouse">Cliquez une place pour la choisir · touche <strong>V</strong> : vue 3D · <strong>Ctrl + molette</strong> : zoom.</span><span class="hint-touch">Touchez une place pour la choisir · glissez pour déplacer le plan · pincez pour zoomer.</span></span>
+            </div>
+          </div>
+
+          <!-- Summary + spectator's details -->
+          <aside class="summary" id="summary" aria-label="Votre réservation">
+            <h2>Votre réservation</h2>
+            <p class="summary-show" id="sumShow"></p>
+            <p class="summary-empty" id="sumEmpty">Aucune place choisie. Sélectionnez jusqu’à <span id="sumMax">10</span> places sur le plan.</p>
+            <ul class="summary-seats" id="sumSeats"></ul>
+            <div class="summary-total"><span>Total</span><strong id="sumTotal">0 DT</strong></div>
+
+            <form id="bookForm" novalidate>
+              <label class="field">Nom et prénom
+                <input name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="errName" />
+                <span class="field-err" id="errName"></span>
+              </label>
+              <label class="field">Adresse e-mail
+                <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="errEmail" />
+                <span class="field-help">Votre confirmation sera envoyée à cette adresse.</span>
+                <span class="field-err" id="errEmail"></span>
+              </label>
+              <label class="field">Téléphone (facultatif)
+                <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="errPhone" />
+                <span class="field-err" id="errPhone"></span>
+              </label>
+              <p class="note note-red" id="bookError" role="alert" hidden></p>
+              <button class="btn btn-gold btn-big" id="bookBtn" type="submit" disabled>Choisissez une place</button>
+              <p class="field-help">Vos places sont gardées 20 minutes, le temps de payer.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="buybar" id="buybar" hidden>
+    <span id="buybarText"></span>
+    <button class="btn btn-gold" id="buybarBtn" type="button">Continuer</button>
+  </div>
+
+          <aside class="pov-panel" id="povPanel" aria-label="Vue 3D depuis la place choisie">
+            <div class="pov-grab" aria-hidden="true"></div>
+            <div class="pov-head">
+              <div>
+                <h2 id="povTitle">Vue depuis votre place</h2>
+                <div class="pov-sub" id="povSub">Choisissez une place sur le plan</div>
+                <div class="pov-chips" id="povChips"></div>
+              </div>
+              <button class="pov-close" id="povClose" type="button" title="Fermer la vue (Échap)" aria-label="Fermer la vue 3D">✕</button>
+            </div>
+
+            <div class="pov-stage" id="pov">
+              <div class="pov-loader hide" id="povLoader"><div><div class="pov-spinner"></div><span id="povLoaderText">Chargement de la vue 3D…</span></div></div>
+              <div class="pov-idle" id="povIdle">
+                <div class="card"><div class="pulse"></div><b><span class="hint-mouse">Cliquez</span><span class="hint-touch">Touchez</span> une place du plan</b><span>La caméra s’y installe : vous verrez la scène depuis ce fauteuil.</span></div>
+              </div>
+              <div class="pov-hint gone" id="povHint"><span class="hint-mouse">Glissez pour regarder autour · ← → ↑ ↓ pour changer de place</span><span class="hint-touch">Glissez pour regarder autour · pincez pour zoomer</span></div>
+              <div class="pov-pad" role="group" aria-label="Changer de place">
+                <button class="pad-up" id="povFront" type="button" title="Rangée de devant (↑)" aria-label="Rangée de devant">▲</button>
+                <button class="pad-left" id="povLeft" type="button" title="Place de gauche (←)" aria-label="Place de gauche">◀</button>
+                <button class="pad-down" id="povBack" type="button" title="Rangée de derrière (↓)" aria-label="Rangée de derrière">▼</button>
+                <button class="pad-right" id="povRight" type="button" title="Place de droite (→)" aria-label="Place de droite">▶</button>
+              </div>
+            </div>
+
+            <div class="pov-foot">
+              <div class="pov-stats">
+                <div class="pov-stat"><b id="povDist">—</b><span>de la scène</span></div>
+                <div class="pov-stat"><b id="povAngle">—</b><span>angle</span></div>
+                <div class="pov-stat"><b id="povHeight">—</b><span>hauteur</span></div>
+              </div>
+              <div class="pov-meta"><span id="povView"></span><span id="povAccess"></span></div>
+              <div class="pov-actions">
+                <button class="btn btn-ghost" id="povRecenter" type="button" title="Regarder la scène (R)">⟲ Recentrer</button>
+                <button class="btn btn-ghost on" id="povPeople" type="button" aria-pressed="true" title="Afficher le public sur les places réservées (P)">👥 Public</button>
+                <button class="btn btn-ghost" id="povPhotoBtn" type="button">📷 Photo</button>
+                <button class="btn btn-danger" id="povToggleSeat" type="button" disabled>✕ Bloquer</button>
+              </div>
+            </div>
+
+            <div class="pov-photo" id="povPhoto">
+              <figure>
+                <img id="povPhotoImg" alt="Photo réelle de l’auditorium de l’INSAT, vue depuis le haut de la salle" />
+                <figcaption>Photo réelle de l’auditorium — touchez pour fermer</figcaption>
+              </figure>
+            </div>
+          </aside>
+  <div class="pov-backdrop" id="povBackdrop" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/venue.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="pov3d.js"></script>
+</body>
+</html>

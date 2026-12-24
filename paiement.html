@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0604" />
+  <title>Paiement D17 — Theatro INSAT</title>
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpath d='M50 6 L16 20 C12 52 22 82 50 105 Z' fill='%23fff'/%3E%3Cpath d='M50 26 L84 16 C87 50 77 82 50 105 Z' fill='%23ffb55a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="css/plan.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body data-page="payment">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Theatro INSAT">
+        <svg class="brand-logo" viewBox="0 0 100 112" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldLeft" x1="15" y1="8" x2="50" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#e2e8f0" /></linearGradient>
+            <linearGradient id="shieldRight" x1="50" y1="18" x2="88" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#94a3b8" /></linearGradient>
+          </defs>
+          <path d="M50 6 L16 20 C12 52 22 82 50 105 Z" fill="url(#shieldLeft)" />
+          <path d="M24 38 Q33 30 42 36 Q33 35 24 38 Z" fill="#0a0604" />
+          <path d="M24 66 Q36 62 42 52 Q40 67 27 72 Z" fill="#0a0604" />
+          <path d="M50 26 L84 16 C87 50 77 82 50 105 Z" fill="url(#shieldRight)" />
+          <path d="M50 26 L57 24 L57 100 L50 105 Z" fill="rgba(10,6,4,0.3)" />
+          <path d="M58 41 Q67 49 77 45 Q67 44 58 41 Z" fill="#0a0604" />
+          <path d="M50 66 Q61 67 66 76 Q58 72 50 72 Z" fill="#0a0604" />
+        </svg>
+        <span class="brand-text"><span class="brand-title">THEATRO</span><span class="brand-sub">INSAT</span></span>
+      </a>
+      <ol class="steps" aria-label="Étapes de la réservation">
+        <li class="done" data-step="1">Places</li>
+        <li class="on" aria-current="step" data-step="2">Paiement D17</li>
+        <li data-step="3">Validation</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="page page-narrow" id="main">
+    <div id="view" aria-live="polite"><p class="muted">Chargement de votre réservation…</p></div>
+
+    <div id="payView" hidden>
+      <h1 class="page-title">Paiement par D17</h1>
+      <div class="pay-grid">
+        <div class="pay-main">
+          <div id="payAlert" class="note" hidden></div>
+
+          <section class="panel">
+            <h2>1. Transférez <span class="amount" id="payAmount"></span></h2>
+            <p>Dans l’application D17, faites un transfert P2P du montant exact, en une seule fois, vers <strong>un seul</strong> des numéros ci-dessous. Sélectionnez ensuite ici le numéro utilisé.</p>
+            <fieldset class="numbers">
+              <legend class="sr-only">Numéro D17 sur lequel vous avez transféré</legend>
+              <div id="numberList"></div>
+            </fieldset>
+            <div id="goneBox" class="note note-gold" hidden></div>
+          </section>
+
+          <section class="panel">
+            <h2>2. Envoyez le reçu</h2>
+            <p>Capture d’écran, photo ou PDF du reçu D17 où l’on voit le montant, la date et le numéro.</p>
+            <label class="drop" id="drop">
+              <input id="proofInput" type="file" accept="image/*,application/pdf" />
+              <span id="dropText"><b>Choisir un fichier</b><small>Image ou PDF (2,5 Mo max pour un PDF)</small></span>
+              <img id="proofPreview" alt="Aperçu du reçu" hidden />
+            </label>
+            <p class="note note-red" id="payError" role="alert" hidden></p>
+            <button class="btn btn-gold btn-big" id="sendBtn" type="button" disabled>Envoyer le reçu</button>
+          </section>
+        </div>
+
+        <aside class="summary">
+          <h2>Votre réservation</h2>
+          <div id="payRecap"></div>
+          <div class="hold" id="holdBox"><span>Places gardées encore</span><strong id="holdTime">–</strong></div>
+          <button class="btn btn-ghost" id="cancelBtn" type="button">Annuler et changer de places</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/venue.js"></script>
+  <script src="js/paiement.js"></script>
+</body>
+</html>

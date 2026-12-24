@@ -1,0 +1,5 @@
+.vercel
+.env*
+# local backups
+_backup-*/
+*.backup-before-*
